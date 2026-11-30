@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="catalog.js" defer></script>
+<script src="site-config.js" defer></script>
+<script src="tracker.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -20,7 +22,7 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="#main">Свадебная<br>Фабрика</a>
-    <nav aria-label="Навигация"><a href="#catalog">Каталог</a><a href="#rent">Как арендовать</a></nav>
+    <nav aria-label="Навигация"><a href="#catalog" data-track="catalog_open">Каталог</a><a href="#rent">Как арендовать</a><a href="#contacts" data-track="contacts_open">Контакты</a></nav>
     <button class="button outline basket" type="button" data-open>Мой список <span id="count">0</span></button>
   </div>
 </header>
@@ -30,7 +32,7 @@
       <p class="eyebrow">Свадьбы и мероприятия</p>
       <h1 id="hero-title">Свадебный декор<br><em>в аренду</em></h1>
       <p>От оформления президиума до арки для регистрации. Соберите мебель, текстиль и декор в один список и подготовьте запрос на вашу дату.</p>
-      <a class="button primary" href="#catalog">Выбрать декор</a>
+      <a class="button primary" href="#catalog" data-track="catalog_open">Выбрать декор</a>
     </div>
     <picture class="hero-photo photo"><img id="hero-image" alt="Молодожёны в лодке, украшенной белыми цветами" fetchpriority="high" width="1400" height="1000"></picture>
   </section>
@@ -55,8 +57,19 @@
       <button class="button primary" type="button" data-open>Подготовить запрос</button>
     </div>
   </section>
+  <section id="contacts" class="contact-section" aria-labelledby="contact-title">
+    <div class="shell contacts">
+      <div><h2 id="contact-title">Контакты</h2><p>Уточните наличие декора на вашу дату у «Свадебной Фабрики».</p><a class="contact-number" href="tel:+79309891835" data-track="contact_phone">+7 (930) 989-18-35</a></div>
+      <ul class="socials" aria-label="Официальные ресурсы">
+        <li><a class="button outline" href="https://t.me/+79309891835" target="_blank" rel="noopener noreferrer" data-track="contact_telegram">Telegram</a></li>
+        <li><a class="button outline" href="https://max.ru/u/f9LHodD0cOKV8OeVA8czJfCzOrNLx0rmKkllsT8dDkBF_yAu93MQpgO-ZRk" target="_blank" rel="noopener noreferrer" data-track="contact_max">MAX</a></li>
+        <li><a class="button outline" href="https://www.instagram.com/wed_factory_ru" target="_blank" rel="noopener noreferrer" data-track="contact_instagram">Instagram</a></li>
+        <li><a class="button outline" href="https://pin.it/5uSwtHMgY" target="_blank" rel="noopener noreferrer" data-track="contact_pinterest">Pinterest</a></li>
+      </ul>
+    </div>
+  </section>
 </main>
-<footer><div class="shell footer-inner"><a class="brand" href="#main">Свадебная<br>Фабрика</a><p>Независимая демонстрация редизайна. Цены и изображения из <a href="https://wedfactory.ru/decor">исходного каталога</a>. Бронирование доступно на официальных каналах компании.</p></div></footer>
+<footer><div class="shell footer-inner"><a class="brand" href="#main">Свадебная<br>Фабрика</a><p>Независимая демонстрация редизайна. Цены и изображения из <a href="https://wedfactory.ru/decor">исходного каталога</a>. Бронирование доступно на официальных каналах компании.</p><button id="metrics-open" class="button outline" type="button">Метрики</button></div></footer>
 <template id="card-template">
   <article class="card">
     <div class="photo card-image"><img loading="lazy" decoding="async" width="720" height="540" alt=""></div>
@@ -66,19 +79,35 @@
 <dialog id="basket" aria-labelledby="basket-title">
   <div class="panel">
     <div class="panel-heading"><h2 id="basket-title">Ваш запрос</h2><button class="button outline" type="button" id="close" aria-label="Закрыть список">Закрыть</button></div>
-    <p class="demo-note">Демо. Запрос можно сформировать и скопировать. Он никуда не отправляется.</p>
+    <p class="demo-note" id="quote-note">Укажите дату и способ связи. Запрос можно скопировать и отправить компании в Telegram.</p>
     <ul id="items" class="selected"></ul>
     <div class="total" id="total"></div>
     <form id="quote">
       <label for="date">Дата мероприятия</label><input id="date" type="date" required>
       <label for="venue">Площадка или город <span>(необязательно)</span></label><input id="venue" maxlength="120" placeholder="Например, название площадки">
-      <button class="button primary" type="submit">Сформировать запрос</button>
+      <label for="contact-method">Как с вами связаться</label>
+      <select id="contact-method" name="contact_method">
+        <option value="phone">Телефон</option>
+        <option value="telegram">Telegram</option>
+        <option value="email">Электронная почта</option>
+      </select>
+      <label for="contact-value" id="contact-label">Номер телефона</label>
+      <input id="contact-value" name="contact" type="tel" autocomplete="tel" maxlength="120" required>
+      <button class="button primary" id="quote-submit" type="submit">Сформировать запрос</button>
     </form>
-    <div id="draft" hidden><label for="message">Текст запроса</label><textarea id="message" readonly rows="7"></textarea><button id="copy" type="button" class="button outline">Скопировать</button></div>
+    <div id="draft" hidden><label for="message">Текст запроса</label><textarea id="message" readonly rows="7"></textarea><div class="draft-actions"><button id="copy" type="button" class="button outline">Скопировать запрос</button><a id="open-telegram" class="button outline" href="https://t.me/+79309891835" target="_blank" rel="noopener noreferrer" data-track="contact_telegram">Открыть Telegram</a></div></div>
     <p class="panel-status" id="panel-status" role="status"></p>
+  </div>
+</dialog>
+<dialog id="metrics" aria-labelledby="metrics-title">
+  <div class="panel">
+    <div class="panel-heading"><h2 id="metrics-title">Метрики сайта</h2><button id="metrics-close" class="button outline" type="button">Закрыть</button></div>
+    <p class="demo-note">Здесь показаны действия в вашем браузере. Их можно выгрузить в CSV. Личные данные в отчёт не входят.</p>
+    <label class="analytics-opt-in" hidden><input id="analytics-opt-in" type="checkbox"> Разрешить сбор обезличенных действий в Яндекс Метрике</label>
+    <dl id="metrics-rows" class="metric-rows"></dl>
+    <button id="metrics-export" class="button outline" type="button">Скачать CSV</button>
   </div>
 </dialog>
 <div class="sr-only" id="announcer" role="status"></div>
 </body>
 </html>
-

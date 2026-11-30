@@ -131,3 +131,21 @@ textarea { resize: vertical; }
   h1 { font-size: 2.85rem; }
 }
 
+
+.contact-section { background: var(--warm); padding-block: clamp(2.75rem, 6vw, 5rem); }
+.contacts { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.contacts p { color: var(--muted); margin-bottom: .65rem; }
+.contact-number { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.23rem; font-weight: 600; }
+.socials { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; margin: 0; list-style: none; }
+.socials .button:hover { background: var(--paper); }
+#quote select { width: 100%; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .2rem; background: var(--white); color: var(--ink); padding: .55rem .75rem; font: inherit; }
+.button:disabled { opacity: .6; cursor: default; }
+.draft-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.metric-rows { margin: 1rem 0; }
+.metric-rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.metric-rows dd { margin: 0; font-variant-numeric: tabular-nums; }
+.analytics-opt-in { display: flex; align-items: center; gap: .6rem; }
+.analytics-opt-in input { width: 1.25rem; min-height: auto; margin: 0; }
+@media (max-width: 43rem) {
+  nav { flex-wrap: wrap; column-gap: 1rem; row-gap: .15rem; }
+}

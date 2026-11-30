@@ -10,6 +10,42 @@ const storageKey = "wedfactory-demo-selection-v1";
 const selection = new Set();
 let selectedCategory = "Все";
 let limit = pageSize;
+const track = window.trackWedfactory;
+const quote = $("quote");
+const submit = $("quote-submit");
+const method = $("contact-method");
+const contact = $("contact-value");
+const contactOptions = {
+  phone: { label: "Номер телефона", type: "tel", autocomplete: "tel" },
+  telegram: { label: "Имя пользователя в Telegram", type: "text", autocomplete: "off", placeholder: "@username" },
+  email: { label: "Электронная почта", type: "email", autocomplete: "email" }
+};
+let leadEndpoint;
+let sending = false;
+let started = false;
+let lastAttempt;
+let finishedFingerprint;
+let searchTimer;
+try {
+  const endpoint = new URL(window.wedfactoryConfig.leadEndpoint);
+  if (endpoint.protocol === "https:") leadEndpoint = endpoint.href;
+} catch { /* The unconfigured demo prepares a shareable request. */ }
+
+if (leadEndpoint) {
+  submit.textContent = "Отправить запрос";
+  $("quote-note").textContent = "Укажите дату и контакт. Менеджер сможет ответить выбранным способом.";
+  $("open-telegram").hidden = true;
+}
+
+function updateContactField() {
+  const { label, type, autocomplete, placeholder = "" } = contactOptions[method.value];
+  $("contact-label").textContent = label;
+  contact.type = type;
+  contact.autocomplete = autocomplete;
+  contact.placeholder = placeholder;
+  contact.value = "";
+  contact.setCustomValidity("");
+}
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -107,11 +143,13 @@ function invalidateDraft() {
   $("draft").hidden = true;
   $("message").value = "";
   $("panel-status").textContent = "";
+  if (!sending) submit.disabled = false;
 }
 
 function changeSelection(id) {
   if (selection.has(id)) selection.delete(id);
   else selection.add(id);
+  track(selection.has(id) ? "item_add" : "item_remove");
   try {
     localStorage.setItem(storageKey, JSON.stringify([...selection]));
   } catch {
@@ -135,6 +173,7 @@ categories.forEach((category) => {
     $("filters").querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
     button.setAttribute("aria-pressed", "true");
     selectedCategory = category;
+    track("category_filter");
     limit = pageSize;
     renderCatalog();
   });
@@ -142,10 +181,13 @@ categories.forEach((category) => {
 });
 
 query.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  if (query.value.trim()) searchTimer = setTimeout(() => track("catalog_search"), 550);
   limit = pageSize;
   renderCatalog();
 });
 $("more").addEventListener("click", () => {
+  track("catalog_more");
   const previousLimit = limit;
   limit += pageSize;
   renderCatalog(previousLimit);
@@ -158,31 +200,92 @@ cards.addEventListener("click", (event) => {
 document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", (event) => {
   basket.toggleAttribute("data-motion", event.detail > 0);
   basket.showModal();
+  track("quote_open");
 }));
 $("close").addEventListener("click", () => basket.close());
-$("quote").addEventListener("input", invalidateDraft);
-$("quote").addEventListener("submit", (event) => {
+method.addEventListener("change", updateContactField);
+quote.addEventListener("input", () => {
+  contact.setCustomValidity("");
+  invalidateDraft();
+  if (!started) {
+    started = true;
+    track("quote_start");
+  }
+});
+quote.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const date = $("date").value.split("-").reverse().join(".");
-  const venue = $("venue").value.trim();
-  const products = [...selection].map((id) => {
-    const item = productById.get(id);
-    return "• " + item.name + " — " + priceText(item.price);
-  });
-  $("message").value = [
+  if (sending) return;
+  const value = contact.value.trim();
+  const contactLabel = contactOptions[method.value].label;
+  const digits = value.replace(/[^0-9]/g, "");
+  if (!value || (method.value === "phone" && (digits.length < 7 || digits.length > 15))) {
+    contact.setCustomValidity(method.value === "phone" ? "Проверьте номер телефона." : "Укажите контакт для ответа.");
+    contact.reportValidity();
+    return;
+  }
+  const products = [...selection].map((id) => productById.get(id));
+  const payload = {
+    source: "wedfactory-decor",
+    event_date: $("date").value,
+    venue: $("venue").value.trim(),
+    contact_method: method.value,
+    contact: value,
+    items: products.map(({ id, name, price }) => ({ id, name, price }))
+  };
+  const fingerprint = JSON.stringify(payload);
+  if (leadEndpoint && fingerprint === finishedFingerprint) {
+    $("panel-status").textContent = "Этот запрос уже принят.";
+    return;
+  }
+  if (fingerprint !== lastAttempt?.fingerprint) {
+    lastAttempt = { fingerprint, id: crypto.randomUUID() };
+    track("quote_ready");
+  }
+  const date = payload.event_date.split("-").reverse().join(".");
+  const message = [
     "Здравствуйте! Хочу уточнить условия аренды декора на " + date + ".",
-    venue ? "Площадка или город — " + venue + "." : "",
-    ...products,
-    "Подскажите, пожалуйста, что доступно на эту дату, какова итоговая стоимость и возможна ли доставка?"
+    payload.venue ? "Площадка или город — " + payload.venue + "." : "",
+    ...products.map((item) => "• " + item.name + " — " + priceText(item.price)),
+    contactLabel + " для ответа — " + value + ".",
+    "Подскажите наличие на эту дату, итоговую стоимость и условия доставки."
   ].filter(Boolean).join("\n");
-  $("draft").hidden = false;
-  $("panel-status").textContent = "";
-  $("message").focus();
+  if (!leadEndpoint) {
+    $("message").value = message;
+    $("draft").hidden = false;
+    $("message").focus();
+    return;
+  }
+
+  sending = true;
+  const controls = [...quote.elements];
+  controls.forEach((control) => { control.disabled = true; });
+  quote.setAttribute("aria-busy", "true");
+  $("panel-status").textContent = "Отправляем запрос…";
+  try {
+    const response = await fetch(leadEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ ...payload, request_id: lastAttempt.id, message }),
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) throw new Error("Lead request was rejected");
+    finishedFingerprint = fingerprint;
+    track("lead_sent");
+    $("panel-status").textContent = "Запрос принят. Ожидайте ответа по указанному контакту.";
+  } catch {
+    track("lead_error");
+    $("panel-status").textContent = "Не удалось подтвердить отправку. Повторите попытку.";
+  } finally {
+    sending = false;
+    controls.forEach((control) => { control.disabled = false; });
+    quote.removeAttribute("aria-busy");
+  }
 });
 $("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText($("message").value);
-    $("panel-status").textContent = "Текст скопирован.";
+    track("quote_copy");
+    $("panel-status").textContent = "Текст скопирован. Вставьте его в чат компании и отправьте.";
   } catch {
     $("message").focus();
     $("message").select();
