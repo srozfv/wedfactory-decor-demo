@@ -73,3 +73,32 @@ html:has(.venue-dialog[open]) { overflow: hidden; }
 }
 
 .venue-full-link { margin: .9rem 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .venue-dialog[open] { animation: appear 240ms var(--ease-out) both; }
+  .venue-dialog[open]::backdrop { animation: fade-in 200ms ease-out both; }
+  .offer details[open] > :not(summary) { animation: fade-in 170ms var(--ease-out) both; }
+
+  @keyframes fade-in { from { opacity: 0; } }
+
+  @media (hover: hover) and (pointer: fine) {
+    .offer { transition: transform 190ms var(--ease-out), border-color 190ms ease; }
+    .offer:hover { transform: translateY(-2px); border-color: var(--muted); }
+    .gallery-photo img, .venue-editorial-photo img { transition: transform 250ms var(--ease-out); }
+    .gallery-photo:hover img, .venue-editorial-photo:hover img { transform: scale(1.025); }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .studio-feature .rent-photo, .venue-collage {
+      animation: editorial-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    @keyframes editorial-reveal {
+      from { opacity: .78; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}

@@ -5,6 +5,17 @@ document.querySelectorAll("[data-venue]").forEach((trigger) => {
   const thumbs = [...dialog.querySelectorAll("[data-venue-src]")];
   const title = dialog.querySelector("h2").textContent;
   let current = 0;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let photoAnimation;
+
+  picture.addEventListener("load", () => {
+    if (!dialog.open || !motion.matches) return;
+    photoAnimation?.cancel();
+    photoAnimation = picture.animate(
+      [{ opacity: 0.7 }, { opacity: 1 }],
+      { duration: 200, easing: getComputedStyle(dialog).getPropertyValue("--ease-out").trim() }
+    );
+  });
 
   function selectPhoto(index) {
     current = (index + thumbs.length) % thumbs.length;

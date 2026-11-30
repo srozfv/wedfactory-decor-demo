@@ -126,9 +126,14 @@ textarea { resize: vertical; }
   .card:hover img { transform: scale(1.025); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter] { animation: enter 280ms var(--ease-out) both; }
+  [data-enter] { animation: enter 310ms var(--ease-out) both; }
+  .hero-photo { animation: photo-enter 400ms var(--ease-out) 45ms both; }
+  @keyframes photo-enter {
+    from { opacity: .45; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
   dialog[open][data-motion] { animation: appear 200ms var(--ease-out) both; }
-  @keyframes enter { from { opacity: .2; transform: translateY(6px); } }
+  @keyframes enter { from { opacity: .45; transform: translateY(9px); } }
   @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
 }
 @media (prefers-reduced-motion: reduce) {
