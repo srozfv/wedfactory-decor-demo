@@ -32,7 +32,7 @@ try {
 } catch { /* The unconfigured demo prepares a shareable request. */ }
 
 if (leadEndpoint) {
-  submit.textContent = "Отправить запрос";
+  $("quote-label").textContent = "Отправить запрос";
   $("quote-note").textContent = "Укажите дату и контакт. Менеджер сможет ответить выбранным способом.";
   $("open-telegram").hidden = true;
 }
@@ -62,9 +62,10 @@ function priceText(price) {
 
 function updateCardButton(button, item) {
   const active = selection.has(item.id);
-  button.textContent = active ? "В списке" : "В список";
+  const label = active ? "В списке" : "В список";
+  button.querySelector(".add-label").textContent = label;
   button.setAttribute("aria-pressed", String(active));
-  button.setAttribute("aria-label", button.textContent + " — " + item.name);
+  button.setAttribute("aria-label", label + " — " + item.name);
 }
 
 function setPhoto(img, source, size) {
@@ -114,10 +115,7 @@ function renderBasket() {
     const row = document.createElement("li");
     const text = document.createElement("span");
     text.textContent = item.name + " · " + priceText(item.price);
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "button outline";
-    remove.textContent = "Убрать";
+    const remove = $("remove-button").content.firstElementChild.cloneNode(true);
     remove.setAttribute("aria-label", "Убрать — " + item.name);
     remove.addEventListener("click", () => {
       const index = [...$("items").querySelectorAll("button")].indexOf(remove);

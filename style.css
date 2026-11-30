@@ -149,3 +149,17 @@ textarea { resize: vertical; }
 @media (max-width: 43rem) {
   nav { flex-wrap: wrap; column-gap: 1rem; row-gap: .15rem; }
 }
+
+.icon-sprite { display: none; }
+.action-icon { display: block; width: 1.125rem; height: 1.125rem; flex: 0 0 auto; }
+.socials .action-icon, #open-telegram .action-icon { width: 1.375rem; height: 1.375rem; }
+.contact-number { gap: .55rem; }
+.add[aria-pressed="false"] .added-icon,
+.add[aria-pressed="true"] .add-icon { display: none; }
+.icon-telegram { color: #157cad; }
+.icon-max { color: #574ad5; }
+.icon-instagram { color: #9d355f; }
+.icon-pinterest { color: #ac1732; }
+@media (max-width: 23rem) {
+  .basket { padding-inline: .6rem; gap: .35rem; }
+}
