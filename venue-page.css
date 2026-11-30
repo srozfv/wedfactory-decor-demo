@@ -1,0 +1,25 @@
+.venue-page-intro { padding-block: 1.1rem clamp(2rem, 5vw, 3.75rem); }
+.venue-page .venue-breadcrumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .65rem; color: var(--muted); font-size: .9rem; padding-bottom: clamp(1.5rem, 3vw, 2.65rem); }
+.venue-page .venue-breadcrumb a { padding-block: .5rem; }
+.venue-page-intro h1 { max-width: 62rem; font-size: clamp(2.75rem, 6.8vw, 6.5rem); margin-bottom: .55rem; }
+.venue-location { color: var(--muted); margin-bottom: 1.6rem; }
+.venue-highlights { display: grid; grid-template-columns: repeat(var(--highlights), minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; border-block: 1px solid var(--line); }
+.venue-highlights li { display: flex; align-items: center; gap: .7rem; padding: 1rem clamp(.5rem, 1.65vw, 1.3rem); font-weight: 500; }
+.venue-highlights li + li { border-inline-start: 1px solid var(--line); }
+.venue-highlights .action-icon { color: var(--accent); width: 1.5rem; height: 1.5rem; }
+.venue-editorial { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+.venue-collage { display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: .7rem; aspect-ratio: 1.23; }
+.venue-collage .venue-editorial-photo:first-child { grid-row: span 2; border-radius: 48% 48% .2rem .2rem / 19% 19% .2rem .2rem; }
+.venue-editorial-photo { display: block; min-height: 0; }
+.venue-story p { color: var(--muted); max-width: 42ch; }
+.venue-story .button { margin-top: .35rem; }
+.venue-story-link { margin: .8rem 0 0; }
+.venue-page .gallery-grid .venue-editorial-photo { aspect-ratio: 4/3; }
+@media (max-width: 48rem) {
+  .venue-editorial { grid-template-columns: minmax(0, 1fr); }
+  .venue-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .venue-highlights li + li { border-inline-start: 0; }
+  .venue-highlights li:nth-child(even) { border-inline-start: 1px solid var(--line); }
+  .venue-highlights li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+

@@ -71,3 +71,5 @@ html:has(.venue-dialog[open]) { overflow: hidden; }
   .venue-dialog { width: calc(100% - 1rem); }
   .venue-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.venue-full-link { margin: .9rem 0 0; }
