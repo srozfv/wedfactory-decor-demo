@@ -45,10 +45,10 @@ button { cursor: pointer; }
   }
 }
 @media (max-width: 53rem) {
-  html { scroll-padding-top: 8rem; }
+  html { scroll-padding-top: 11rem; }
 }
 @media (max-width: 23rem) {
-  html { scroll-padding-top: 10rem; }
+  html { scroll-padding-top: 14rem; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
 .brand { font: 700 1.55rem/.84 var(--display); text-decoration: none; }
