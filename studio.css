@@ -14,7 +14,7 @@
 .season-heading h3 { font-size: clamp(2.2rem, 4vw, 3.35rem); margin: 0; }
 .season-heading p { color: var(--muted); margin: 0; }
 .offer-grid, .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.25vw, 2rem); align-items: start; }
-.offer { background: var(--paper); border: 1px solid var(--line); min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+.offer { background: var(--paper); border: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; }
 .offer-photo { width: 100%; height: auto; aspect-ratio: 3 / 2; background: var(--warm); }
 .offer-body { padding: clamp(1rem, 2vw, 1.6rem); flex: 1; display: flex; flex-direction: column; align-items: start; }
 .offer-body h4 { font: 700 clamp(1.75rem, 3vw, 2.4rem)/1 var(--display); margin: 0 0 .6rem; }
@@ -47,3 +47,25 @@ summary { cursor: pointer; min-height: 2.75rem; padding-block: .65rem; color: va
   .studio .header-phone { padding-inline: .6rem; }
 }
 
+.venue-open { margin-top: auto; }
+html:has(.venue-dialog[open]) { overflow: hidden; }
+.venue-dialog { width: min(71rem, calc(100% - 2rem)); }
+.venue-window { width: 100%; padding: clamp(1rem, 3vw, 2.25rem); }
+.venue-dialog-header { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1rem; margin-bottom: 1rem; }
+.venue-dialog-header h2 { font-size: clamp(2rem, 5vw, 3.7rem); margin: 0; min-width: 0; }
+.venue-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1rem, 3vw, 2.5rem); }
+.venue-photo { aspect-ratio: 5 / 4; background: var(--warm); }
+.venue-photo img { object-fit: contain; }
+.venue-controls { display: flex; justify-content: space-between; align-items: center; gap: .55rem; margin: .6rem 0; }
+.venue-controls .button { min-width: 2.75rem; padding: .45rem; }
+.venue-count { font-size: .9rem; color: var(--muted); }
+.venue-prev { transform: rotate(90deg); }
+.venue-next { transform: rotate(-90deg); }
+.venue-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.75rem, 3.25rem)); gap: .5rem; }
+.venue-thumbs button { aspect-ratio: 1; padding: 0; border: 2px solid transparent; background: var(--warm); }
+.venue-thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+.venue-description ul { padding-inline-start: 1.15rem; margin-block: 0 1.5rem; }
+@media (max-width: 42rem) {
+  .venue-dialog { width: calc(100% - 1rem); }
+  .venue-layout { grid-template-columns: minmax(0, 1fr); }
+}
