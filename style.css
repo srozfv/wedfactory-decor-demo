@@ -95,6 +95,7 @@ textarea { resize: vertical; }
 .panel-status:empty { display: none; }
 .panel-status { margin: .8rem 0 0; }
 @media (hover: hover) and (pointer: fine) {
+  .socials .button:hover { background: var(--paper); }
   .button:hover { border-color: var(--accent); background: var(--warm); }
   .primary:hover, .filters [aria-pressed="true"]:hover { background: var(--accent-hover); }
   .card:hover img { transform: scale(1.025); }
@@ -137,7 +138,7 @@ textarea { resize: vertical; }
 .contacts p { color: var(--muted); margin-bottom: .65rem; }
 .contact-number { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.23rem; font-weight: 600; }
 .socials { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; margin: 0; list-style: none; }
-.socials .button:hover { background: var(--paper); }
+
 #quote select { width: 100%; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .2rem; background: var(--white); color: var(--ink); padding: .55rem .75rem; font: inherit; }
 .button:disabled { opacity: .6; cursor: default; }
 .draft-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
