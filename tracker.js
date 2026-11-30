@@ -1,28 +1,28 @@
 (() => {
   const key = "wedfactory-metrics-v1";
   const preferenceKey = "wedfactory-analytics-consent-v1";
-  const labels = {
-    site_view: "Просмотры страницы",
-    catalog_open: "Переходы в каталог",
-    category_filter: "Выбор категории",
-    catalog_search: "Поиск по каталогу",
-    catalog_more: "Показ дополнительных позиций",
-    item_add: "Добавления в список",
-    item_remove: "Удаления из списка",
-    quote_open: "Открытия запроса",
-    quote_start: "Начало заполнения запроса",
-    quote_ready: "Сформированные запросы",
-    quote_copy: "Копирования запроса",
-    lead_sent: "Заявки, принятые сервером",
-    lead_error: "Ошибки отправки заявки",
-    contacts_open: "Переходы к контактам",
-    contact_phone: "Клики по номеру телефона",
-    contact_telegram: "Переходы в Telegram",
-    contact_max: "Переходы в MAX",
-    contact_instagram: "Переходы в Instagram",
-    contact_pinterest: "Переходы в Pinterest"
-  };
-  const metrics = new Map(Object.keys(labels).map((event) => [event, 0]));
+  const events = [
+    "site_view",
+    "catalog_open",
+    "category_filter",
+    "catalog_search",
+    "catalog_more",
+    "item_add",
+    "item_remove",
+    "quote_open",
+    "quote_start",
+    "quote_ready",
+    "quote_copy",
+    "lead_sent",
+    "lead_error",
+    "contacts_open",
+    "contact_phone",
+    "contact_telegram",
+    "contact_max",
+    "contact_instagram",
+    "contact_pinterest"
+  ];
+  const metrics = new Map(events.map((event) => [event, 0]));
   const counterId = Number(window.wedfactoryConfig.metricaId);
   const hasCounter = Number.isSafeInteger(counterId) && counterId > 0;
   let externalEnabled = false;
@@ -92,33 +92,6 @@
     const control = event.target.closest("[data-track]");
     if (control) track(control.dataset.track);
   });
-  const dialog = document.getElementById("metrics");
-  document.getElementById("metrics-open").addEventListener("click", () => {
-    refresh();
-    const rows = [...metrics].map(([event, count]) => {
-      const row = document.createElement("div");
-      const label = document.createElement("dt");
-      const value = document.createElement("dd");
-      label.textContent = labels[event];
-      value.textContent = count;
-      row.append(label, value);
-      return row;
-    });
-    document.getElementById("metrics-rows").replaceChildren(...rows);
-    dialog.showModal();
-  });
-  document.getElementById("metrics-close").addEventListener("click", () => dialog.close());
-  document.getElementById("metrics-export").addEventListener("click", () => {
-    refresh();
-    const rows = [...metrics].map(([event, count]) => [event, labels[event], count].join(";"));
-    const csv = new Blob(["\ufeff", "event;Действие;Количество\r\n", rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(csv);
-    link.download = "wedfactory-metrics.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  });
-
   window.trackWedfactory = track;
   track("site_view");
 })();

@@ -141,9 +141,9 @@ textarea { resize: vertical; }
 #quote select { width: 100%; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .2rem; background: var(--white); color: var(--ink); padding: .55rem .75rem; font: inherit; }
 .button:disabled { opacity: .6; cursor: default; }
 .draft-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
-.metric-rows { margin: 1rem 0; }
-.metric-rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
-.metric-rows dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+
+
 .analytics-opt-in { display: flex; align-items: center; gap: .6rem; }
 .analytics-opt-in input { width: 1.25rem; min-height: auto; margin: 0; }
 @media (max-width: 43rem) {
