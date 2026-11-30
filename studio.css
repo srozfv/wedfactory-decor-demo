@@ -49,35 +49,9 @@ summary { cursor: pointer; min-height: 2.75rem; padding-block: .65rem; color: va
 
 #venues .offer-grid { grid-auto-rows: 1fr; align-items: stretch; }
 #venues .offer { align-self: stretch; }
-.venue-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem; margin-top: auto; }
-.venue-open { padding-inline: .45rem; text-decoration: underline; color: var(--accent); }
-html:has(.venue-dialog[open]) { overflow: hidden; }
-.venue-dialog { width: min(71rem, calc(100% - 2rem)); }
-.venue-window { width: 100%; padding: clamp(1rem, 3vw, 2.25rem); }
-.venue-dialog-header { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1rem; margin-bottom: 1rem; }
-.venue-dialog-header h2 { font-size: clamp(2rem, 5vw, 3.7rem); margin: 0; min-width: 0; }
-.venue-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1rem, 3vw, 2.5rem); }
-.venue-photo { aspect-ratio: 5 / 4; background: var(--warm); }
-.venue-photo img { object-fit: contain; }
-.venue-controls { display: flex; justify-content: space-between; align-items: center; gap: .55rem; margin: .6rem 0; }
-.venue-controls .button { min-width: 2.75rem; padding: .45rem; }
-.venue-count { font-size: .9rem; color: var(--muted); }
-.venue-prev { transform: rotate(90deg); }
-.venue-next { transform: rotate(-90deg); }
-.venue-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.75rem, 3.25rem)); gap: .5rem; }
-.venue-thumbs button { aspect-ratio: 1; padding: 0; border: 2px solid transparent; background: var(--warm); }
-.venue-thumbs button[aria-pressed="true"] { border-color: var(--accent); }
-.venue-description ul { padding-inline-start: 1.15rem; margin-block: 0 1.5rem; }
-@media (max-width: 42rem) {
-  .venue-dialog { width: calc(100% - 1rem); }
-  .venue-layout { grid-template-columns: minmax(0, 1fr); }
-}
-
-.venue-full-link { margin: .9rem 0 0; }
+.venue-card-actions { margin-top: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .venue-dialog[open] { animation: appear 340ms ease-out both; }
-  .venue-dialog[open]::backdrop { animation: fade-in 320ms ease-out both; }
   .offer details[open] > :not(summary) { animation: fade-in 260ms ease-out both; }
 
   @keyframes fade-in { from { opacity: 0; } }
