@@ -88,7 +88,7 @@ input, textarea { display: block; width: 100%; border: 1px solid var(--line); mi
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
 .card { display: flex; flex-direction: column; min-width: 0; background: var(--paper); }
 .card-image { aspect-ratio: 4 / 3; }
-.card-image img { transition: transform 260ms var(--ease-out); }
+.card-image img { transition: transform 340ms ease-out; }
 .card-info { display: flex; flex: 1; flex-direction: column; padding: clamp(1rem, 2.1vw, 1.7rem); }
 .card-category { margin-bottom: .45rem; }
 .description { color: var(--muted); }
@@ -123,18 +123,18 @@ textarea { resize: vertical; }
   .socials .button:hover { background: var(--paper); }
   .button:hover { border-color: var(--accent); background: var(--warm); }
   .primary:hover, .filters [aria-pressed="true"]:hover { background: var(--accent-hover); }
-  .card:hover img { transform: scale(1.025); }
+  .card:hover img { transform: scale(1.015); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter] { animation: enter 310ms var(--ease-out) both; }
-  .hero-photo { animation: photo-enter 400ms var(--ease-out) 45ms both; }
+  [data-enter] { animation: enter 460ms ease-out both; }
+  .hero-photo { animation: photo-enter 560ms ease-out 30ms both; }
   @keyframes photo-enter {
-    from { opacity: .45; transform: translateY(10px); }
+    from { opacity: .74; transform: translateY(5px); }
     to { opacity: 1; transform: none; }
   }
-  dialog[open][data-motion] { animation: appear 200ms var(--ease-out) both; }
-  @keyframes enter { from { opacity: .45; transform: translateY(9px); } }
-  @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+  dialog[open][data-motion] { animation: appear 300ms ease-out both; }
+  @keyframes enter { from { opacity: .76; transform: translateY(5px); } }
+  @keyframes appear { from { opacity: .78; transform: translateY(4px); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .button, .card-image img { transition: none; }

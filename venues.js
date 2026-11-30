@@ -12,8 +12,8 @@ document.querySelectorAll("[data-venue]").forEach((trigger) => {
     if (!dialog.open || !motion.matches) return;
     photoAnimation?.cancel();
     photoAnimation = picture.animate(
-      [{ opacity: 0.7 }, { opacity: 1 }],
-      { duration: 200, easing: getComputedStyle(dialog).getPropertyValue("--ease-out").trim() }
+      [{ opacity: 0.82 }, { opacity: 1 }],
+      { duration: 320, easing: "ease-out" }
     );
   });
 
@@ -50,4 +50,3 @@ document.querySelectorAll("[data-venue]").forEach((trigger) => {
 
   dialog.addEventListener("close", () => trigger.focus());
 });
-

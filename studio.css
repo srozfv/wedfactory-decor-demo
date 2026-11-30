@@ -49,7 +49,8 @@ summary { cursor: pointer; min-height: 2.75rem; padding-block: .65rem; color: va
 
 #venues .offer-grid { grid-auto-rows: 1fr; align-items: stretch; }
 #venues .offer { align-self: stretch; }
-.venue-open { margin-top: auto; }
+.venue-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem; margin-top: auto; }
+.venue-open { padding-inline: .45rem; text-decoration: underline; color: var(--accent); }
 html:has(.venue-dialog[open]) { overflow: hidden; }
 .venue-dialog { width: min(71rem, calc(100% - 2rem)); }
 .venue-window { width: 100%; padding: clamp(1rem, 3vw, 2.25rem); }
@@ -75,30 +76,31 @@ html:has(.venue-dialog[open]) { overflow: hidden; }
 .venue-full-link { margin: .9rem 0 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .venue-dialog[open] { animation: appear 240ms var(--ease-out) both; }
-  .venue-dialog[open]::backdrop { animation: fade-in 200ms ease-out both; }
-  .offer details[open] > :not(summary) { animation: fade-in 170ms var(--ease-out) both; }
+  .venue-dialog[open] { animation: appear 340ms ease-out both; }
+  .venue-dialog[open]::backdrop { animation: fade-in 320ms ease-out both; }
+  .offer details[open] > :not(summary) { animation: fade-in 260ms ease-out both; }
 
   @keyframes fade-in { from { opacity: 0; } }
 
   @media (hover: hover) and (pointer: fine) {
-    .offer { transition: transform 190ms var(--ease-out), border-color 190ms ease; }
-    .offer:hover { transform: translateY(-2px); border-color: var(--muted); }
-    .gallery-photo img, .venue-editorial-photo img { transition: transform 250ms var(--ease-out); }
-    .gallery-photo:hover img, .venue-editorial-photo:hover img { transform: scale(1.025); }
+    .offer { transition: transform 280ms ease-out, border-color 230ms ease; }
+    .offer:hover { transform: translateY(-1px); border-color: var(--muted); }
+    .gallery-photo img, .venue-editorial-photo img { transition: transform 340ms ease-out; }
+    .gallery-photo:hover img, .venue-editorial-photo:hover img { transform: scale(1.015); }
   }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .studio-feature .rent-photo, .venue-collage {
-      animation: editorial-reveal linear both;
+      animation: editorial-reveal ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 75%;
+      animation-range: entry 0% entry 100%;
     }
     @keyframes editorial-reveal {
-      from { opacity: .78; transform: translateY(10px); }
+      from { opacity: .9; transform: translateY(5px); }
       to { opacity: 1; transform: none; }
     }
   }
 }
+
