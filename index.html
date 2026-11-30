@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="description" content="Концепция каталога аренды свадебного декора, мебели и оформления для Свадебной Фабрики.">
+<title>Аренда свадебного декора · Свадебная Фабрика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#main">Свадебная<br>Фабрика</a>
+    <nav aria-label="Навигация"><a href="#catalog">Каталог</a><a href="#rent">Как арендовать</a></nav>
+    <button class="button outline basket" type="button" data-open>Мой список <span id="count">0</span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero-copy" data-enter>
+      <p class="eyebrow">Свадьбы и мероприятия</p>
+      <h1 id="hero-title">Свадебный декор<br><em>в аренду</em></h1>
+      <p>От оформления президиума до арки для регистрации. Соберите мебель, текстиль и декор в один список и подготовьте запрос на вашу дату.</p>
+      <a class="button primary" href="#catalog">Выбрать декор</a>
+    </div>
+    <picture class="hero-photo photo"><img id="hero-image" alt="Свадебное оформление с цветами и свечами" fetchpriority="high" width="1400" height="1000"></picture>
+  </section>
+  <section id="catalog" class="catalog">
+    <div class="shell">
+      <div class="catalog-heading"><h2>Каталог декора</h2><p>Готовые варианты оформления и отдельные предметы для вашей площадки.</p></div>
+      <div class="catalog-controls">
+        <div class="filters" id="filters" role="group" aria-label="Категории каталога"></div>
+        <label class="search">Поиск по каталогу<input type="search" id="query" placeholder="Например, арка"></label>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <div id="cards" class="cards"></div>
+      <div class="more"><button id="more" class="button outline" type="button" hidden>Показать ещё</button></div>
+      <noscript>Для поиска и выбора позиций включите JavaScript.</noscript>
+    </div>
+  </section>
+  <section id="rent" class="shell rent">
+    <div class="rent-photo photo"><img id="rent-image" loading="lazy" alt="Цветы и сервировка гостевого стола" width="900" height="750"></div>
+    <div class="rent-copy">
+      <h2>Как арендовать</h2>
+      <ol><li><strong>Соберите список.</strong> Добавьте понравившееся оформление и отдельные позиции.</li><li><strong>Укажите дату.</strong> Если площадка уже известна, добавьте её в запрос.</li><li><strong>Уточните условия.</strong> Перед бронированием подтвердите наличие, комплектацию, итоговую стоимость и условия доставки.</li></ol>
+      <button class="button primary" type="button" data-open>Подготовить запрос</button>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><a class="brand" href="#main">Свадебная<br>Фабрика</a><p>Независимая демонстрация редизайна. Цены и изображения из <a href="https://wedfactory.ru/decor">исходного каталога</a>. Бронирование доступно на официальных каналах компании.</p></div></footer>
+<template id="card-template">
+  <article class="card">
+    <div class="photo card-image"><img loading="lazy" decoding="async" width="720" height="540" alt=""></div>
+    <div class="card-info"><p class="card-category"></p><h3></h3><p class="description"></p><div class="card-actions"><strong class="price"></strong><button type="button" class="button outline add">В список</button></div></div>
+  </article>
+</template>
+<dialog id="basket" aria-labelledby="basket-title">
+  <div class="panel">
+    <div class="panel-heading"><h2 id="basket-title">Ваш запрос</h2><button class="button outline" type="button" id="close" aria-label="Закрыть список">Закрыть</button></div>
+    <p class="demo-note">Демо. Запрос можно сформировать и скопировать. Он никуда не отправляется.</p>
+    <ul id="items" class="selected"></ul>
+    <div class="total" id="total"></div>
+    <form id="quote">
+      <label for="date">Дата мероприятия</label><input id="date" type="date" required>
+      <label for="venue">Площадка или город <span>(необязательно)</span></label><input id="venue" maxlength="120" placeholder="Например, название площадки">
+      <button class="button primary" type="submit">Сформировать запрос</button>
+    </form>
+    <div id="draft" hidden><label for="message">Текст запроса</label><textarea id="message" readonly rows="7"></textarea><button id="copy" type="button" class="button outline">Скопировать</button></div>
+    <p class="panel-status" id="panel-status" role="status"></p>
+  </div>
+</dialog>
+<div class="sr-only" id="announcer" role="status"></div>
+</body>
+</html>
+
