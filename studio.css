@@ -47,6 +47,8 @@ summary { cursor: pointer; min-height: 2.75rem; padding-block: .65rem; color: va
   .studio .header-phone { padding-inline: .6rem; }
 }
 
+#venues .offer-grid { grid-auto-rows: 1fr; align-items: stretch; }
+#venues .offer { align-self: stretch; }
 .venue-open { margin-top: auto; }
 html:has(.venue-dialog[open]) { overflow: hidden; }
 .venue-dialog { width: min(71rem, calc(100% - 2rem)); }
